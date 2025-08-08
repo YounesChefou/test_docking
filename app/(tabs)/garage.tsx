@@ -8,6 +8,31 @@ import { ThemedView } from '@/components/ThemedView';
 
 import { useState } from 'react'
 
+type GetterCompenents = {
+  getter1 : Boolean;
+  getter2 : Boolean;
+  getter3 : Boolean;
+}
+
+function Getter(comps : GetterCompenents) {
+  if(comps.getter1 && comps.getter2 && comps.getter3) {
+    return (
+      <Image
+          style={styles.getterRobo}
+          source={require('../../assets/images/Getter_Robo_Getter-1-Getter_Wing.webp')}
+        />
+    );
+  }
+  else {
+    return(
+      <Image
+          style={styles.getterShip}
+          source={require('../../assets/images/getter_ships.jpg')}
+        />
+    );
+  }
+}
+
 export default function GarageScreen() {
   const [IsDocked1, setDocked1] = useState(false)
   const [IsDocked2, setDocked2] = useState(false)
@@ -47,6 +72,8 @@ export default function GarageScreen() {
           disabled={IsDocked3}
         />
 
+        <Getter getter1={IsDocked1} getter2={IsDocked2} getter3={IsDocked3} />
+
       </ThemedView>
     </ParallaxScrollView>
   );
@@ -68,5 +95,15 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     position: 'absolute',
+  },
+  getterShip: {
+    width: 500,
+    height: 324,
+    position: 'relative'
+  },
+  getterRobo: {
+    width: 200,
+    height: 358,
+    position: 'relative',
   },
 });
